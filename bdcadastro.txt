@@ -1,0 +1,19 @@
+CREATE table tbuser(
+	idUser int primary key auto_increment,
+	nome varchar(255),
+	email varchar(255),
+	senha varchar(255),
+	dataNasc date,
+	cep varchar(255)
+);
+
+CREATE TABLE tbendereco(
+	idEndereco int primary key auto_increment,
+	logradouro varchar(255),
+	numLogra int,
+	complemento varchar(255),
+	localidade varchar(255),
+	uf varchar(255),
+    	idUser int,
+    	FOREIGN KEY (idUser) REFERENCES tbUser(idUser)
+);
